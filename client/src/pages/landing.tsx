@@ -151,7 +151,8 @@ export default function Landing() {
             />
             
             <h1 className="text-4xl md:text-6xl font-bold text-slate-800 mb-6 leading-tight" data-testid="hero-title">
-              Create stories that are{' '}
+              Create stories that are
+              <br />
               <span className="text-primary transition-all duration-500" data-testid="rotating-word">
                 {rotatingWord}
               </span>!
