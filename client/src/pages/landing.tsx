@@ -113,8 +113,12 @@ export default function Landing() {
     const storyUpdate = { topic: topic.trim(), heroName: hero.trim() };
     console.log('Story update data:', storyUpdate);
     updateStoryData(storyUpdate);
-    console.log('Navigating to /story-builder');
-    setLocation('/story-builder');
+    
+    // Give a small delay to ensure localStorage is updated
+    setTimeout(() => {
+      console.log('Navigating to /story-builder after delay');
+      setLocation('/story-builder');
+    }, 100);
   };
 
   const handleRandomStory = async () => {

@@ -23,6 +23,7 @@ export function useStory() {
 
   const [storyData, setStoryData] = useState<Partial<StoryData>>(() => {
     const saved = localStorage.getItem(`story_${sessionId}`);
+    console.log('Loading story data from localStorage:', `story_${sessionId}`, saved);
     return saved ? JSON.parse(saved) : {};
   });
 
@@ -31,7 +32,16 @@ export function useStory() {
   }, [storyData, sessionId]);
 
   const updateStoryData = (updates: Partial<StoryData>) => {
-    setStoryData(prev => ({ ...prev, ...updates }));
+    console.log('updateStoryData called with:', updates);
+    console.log('Current sessionId:', sessionId);
+    setStoryData(prev => {
+      const newData = { ...prev, ...updates };
+      console.log('New story data:', newData);
+      // Immediately save to localStorage
+      localStorage.setItem(`story_${sessionId}`, JSON.stringify(newData));
+      console.log('Saved to localStorage key:', `story_${sessionId}`);
+      return newData;
+    });
   };
 
   const clearStory = () => {
