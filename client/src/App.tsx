@@ -14,7 +14,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Landing} />
-      <Route path="/story-builder/:id?" component={StoryBuilder} />
+      <Route path="/story-builder" component={StoryBuilder} />
       <Route path="/story/:id" component={StoryOutput} />
       <Route path="/paywall/:id" component={Paywall} />
       <Route path="/success/:id" component={Success} />

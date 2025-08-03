@@ -98,6 +98,8 @@ export default function Landing() {
   }, []);
 
   const handleStartStory = async () => {
+    console.log('Button clicked! Topic:', topic, 'Hero:', hero);
+    
     if (!topic.trim() || !hero.trim()) {
       toast({
         title: "Missing Information",
@@ -107,6 +109,7 @@ export default function Landing() {
       return;
     }
 
+    console.log('Updating story data and navigating...');
     updateStoryData({ topic: topic.trim(), heroName: hero.trim() });
     setLocation('/story-builder');
   };
