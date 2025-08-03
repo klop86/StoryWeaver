@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -153,7 +153,7 @@ export default function PaymentForm({ planType, amount, storyId, onSuccess }: Pa
     },
   });
 
-  useState(() => {
+  useEffect(() => {
     createPaymentIntent.mutate();
   }, []);
 

@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import Stripe from "stripe";
 import { storage } from "./storage";
-import { insertStorySchema, insertPurchaseSchema } from "@shared/schema";
+import { insertStorySchema, insertPurchaseSchema, type Purchase } from "@shared/schema";
 import { z } from "zod";
 
 if (!process.env.STRIPE_SECRET_KEY) {
@@ -10,7 +10,7 @@ if (!process.env.STRIPE_SECRET_KEY) {
 }
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2024-06-20",
+  apiVersion: "2025-07-30.basil",
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -147,8 +147,8 @@ As ${story.heroName} began their quest, they realized that this adventure would 
       const { paymentIntentId, storyId } = req.body;
       
       // Update purchase status
-      const purchases = Array.from((storage as any).purchases.values());
-      const purchase = purchases.find((p: any) => p.stripePaymentIntentId === paymentIntentId);
+      const purchases = Array.from((storage as any).purchases.values()) as Purchase[];
+      const purchase = purchases.find((p) => p.stripePaymentIntentId === paymentIntentId);
       
       if (purchase) {
         await storage.updatePurchaseStatus(purchase.id, "completed");

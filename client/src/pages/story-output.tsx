@@ -7,6 +7,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
+import type { Story } from '@shared/schema';
 
 export default function StoryOutput() {
   const [, setLocation] = useLocation();
@@ -14,7 +15,7 @@ export default function StoryOutput() {
   const { toast } = useToast();
   const storyId = params.id;
 
-  const { data: story, isLoading, error } = useQuery({
+  const { data: story, isLoading, error } = useQuery<Story>({
     queryKey: ['/api/stories', storyId],
     enabled: !!storyId,
   });

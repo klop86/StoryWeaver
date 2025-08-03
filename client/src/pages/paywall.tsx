@@ -66,7 +66,7 @@ export default function Paywall() {
               <ul className="text-left space-y-2 text-slate-600 mb-6">
                 {PRICING_PLANS.single.features.map((feature, index) => (
                   <li key={index} className="flex items-center" data-testid={`feature-single-${index}`}>
-                    <Check className="h-4 w-4 text-success mr-2 flex-shrink-0" />
+                    <Check className="h-4 w-4 text-green-600 mr-2 flex-shrink-0" />
                     {feature}
                   </li>
                 ))}
@@ -103,7 +103,7 @@ export default function Paywall() {
               <ul className="text-left space-y-2 text-slate-600 mb-6">
                 {PRICING_PLANS.monthly.features.map((feature, index) => (
                   <li key={index} className="flex items-center" data-testid={`feature-monthly-${index}`}>
-                    <Check className="h-4 w-4 text-success mr-2 flex-shrink-0" />
+                    <Check className="h-4 w-4 text-green-600 mr-2 flex-shrink-0" />
                     {feature}
                   </li>
                 ))}
@@ -124,12 +124,12 @@ export default function Paywall() {
             selectedPlan === 'yearly' ? 'border-success ring-2 ring-success/20' : 'border-transparent hover:border-success'
           }`}>
             <CardContent className="p-6 text-center">
-              <Crown className="h-12 w-12 text-success mx-auto mb-4" />
+              <Crown className="h-12 w-12 text-green-600 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-slate-800 mb-2" data-testid="plan-title-yearly">Yearly Adventure</h3>
               <div className="text-3xl font-bold text-slate-800 mb-1" data-testid="plan-price-yearly">
                 £{PRICING_PLANS.yearly.price}<span className="text-base font-normal text-slate-600">/year</span>
               </div>
-              <div className="text-success font-medium mb-4">Save 44%!</div>
+              <div className="text-green-600 font-medium mb-4">Save 44%!</div>
               <p className="text-slate-600 mb-6" data-testid="plan-description-yearly">
                 {PRICING_PLANS.yearly.description}
               </p>
@@ -137,7 +137,7 @@ export default function Paywall() {
               <ul className="text-left space-y-2 text-slate-600 mb-6">
                 {PRICING_PLANS.yearly.features.map((feature, index) => (
                   <li key={index} className="flex items-center" data-testid={`feature-yearly-${index}`}>
-                    <Check className="h-4 w-4 text-success mr-2 flex-shrink-0" />
+                    <Check className="h-4 w-4 text-green-600 mr-2 flex-shrink-0" />
                     {feature}
                   </li>
                 ))}

@@ -102,6 +102,7 @@ export class MemStorage implements IStorage {
     const story: Story = { 
       ...insertStory, 
       id,
+      userId: insertStory.userId || null,
       problem: null,
       plan: null,
       twist: null,
@@ -145,9 +146,10 @@ export class MemStorage implements IStorage {
     if (!story) {
       throw new Error("Story not found");
     }
+    const currentChapters = Array.isArray(story.chaptersUnlocked) ? story.chaptersUnlocked as number[] : [1];
     const updatedStory = { 
       ...story, 
-      chaptersUnlocked: [...new Set([...(story.chaptersUnlocked as number[]), ...chapters])]
+      chaptersUnlocked: Array.from(new Set([...currentChapters, ...chapters]))
     };
     this.stories.set(storyId, updatedStory);
     return updatedStory;
@@ -159,6 +161,9 @@ export class MemStorage implements IStorage {
     const purchase: Purchase = { 
       ...insertPurchase, 
       id,
+      userId: insertPurchase.userId || null,
+      sessionId: insertPurchase.sessionId || null,
+      storyId: insertPurchase.storyId || null,
       stripePaymentIntentId: null,
       status: "pending",
       createdAt: new Date()

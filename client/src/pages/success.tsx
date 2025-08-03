@@ -6,6 +6,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 import { useEffect } from 'react';
 import { useStory } from '@/hooks/use-story';
+import type { Story } from '@shared/schema';
 
 export default function Success() {
   const [, setLocation] = useLocation();
@@ -13,7 +14,7 @@ export default function Success() {
   const storyId = params.id;
   const { clearStory } = useStory();
 
-  const { data: story } = useQuery({
+  const { data: story } = useQuery<Story>({
     queryKey: ['/api/stories', storyId],
     enabled: !!storyId,
   });
@@ -64,7 +65,7 @@ export default function Success() {
           
           <Card className="shadow-xl">
             <CardContent className="p-6 md:p-8">
-              <CheckCircle className="h-16 w-16 text-success mx-auto mb-6" data-testid="success-icon" />
+              <CheckCircle className="h-16 w-16 text-green-600 mx-auto mb-6" data-testid="success-icon" />
               
               <h1 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4" data-testid="success-title">
                 Welcome to the Adventure! 🎉
