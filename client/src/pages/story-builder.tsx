@@ -122,7 +122,9 @@ export default function StoryBuilder() {
   });
 
   useEffect(() => {
+    console.log('Story Builder - storyData:', storyData);
     if (!storyData.topic) {
+      console.log('No topic found, redirecting to home');
       setLocation('/');
     }
   }, [storyData.topic, setLocation]);

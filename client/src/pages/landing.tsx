@@ -110,7 +110,10 @@ export default function Landing() {
     }
 
     console.log('Updating story data and navigating...');
-    updateStoryData({ topic: topic.trim(), heroName: hero.trim() });
+    const storyUpdate = { topic: topic.trim(), heroName: hero.trim() };
+    console.log('Story update data:', storyUpdate);
+    updateStoryData(storyUpdate);
+    console.log('Navigating to /story-builder');
     setLocation('/story-builder');
   };
 
