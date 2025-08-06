@@ -5,6 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ChevronLeft, ChevronRight, Code, Sparkles, Bot, TreePine, Rocket, Heart } from 'lucide-react';
 import { useStory } from '@/hooks/use-story';
 import { useToast } from '@/hooks/use-toast';
+import emberSparkLogo from '../assets/ember-spark-logo.svg';
 
 const storyPrompts = [
   {
@@ -125,9 +126,13 @@ export default function VibeCodingHome() {
       {/* Top Logo/Header */}
       <header className="pt-8 pb-4 px-6 text-center">
         <div className="flex items-center justify-center space-x-3 mb-2">
-          <div className="relative">
-            <Code className="h-8 w-8 text-primary" />
-            <Sparkles className="h-4 w-4 text-accent absolute -top-1 -right-1" />
+          <div className="relative float-animation">
+            <img 
+              src={emberSparkLogo} 
+              alt="Ember Spark Logo" 
+              className="h-10 w-10"
+              data-testid="ember-spark-logo"
+            />
           </div>
         </div>
         <h1 

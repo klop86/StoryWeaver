@@ -8,14 +8,15 @@ import { Wand2, Dice6, ArrowRight, Shield, RotateCcw, XCircle } from 'lucide-rea
 import { useStory } from '@/hooks/use-story';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
+import emberSparkLogo from '../assets/ember-spark-logo.svg';
 
 const Navigation = () => (
   <nav className="bg-white shadow-sm border-b border-slate-200">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex justify-between items-center h-16">
         <div className="flex items-center space-x-2">
-          <Wand2 className="h-8 w-8 text-primary" data-testid="logo-icon" />
-          <span className="text-xl font-bold text-slate-800" data-testid="logo-text">StoryWeaver</span>
+          <img src={emberSparkLogo} alt="Ember Spark Logo" className="h-8 w-8" data-testid="logo-icon" />
+          <span className="text-xl font-bold text-slate-800" data-testid="logo-text">Ember Spark</span>
         </div>
         <div className="hidden md:flex items-center space-x-4">
           <a href="#" className="text-slate-600 hover:text-primary transition-colors" data-testid="link-how-it-works">How it Works</a>
@@ -33,8 +34,8 @@ const Footer = () => (
       <div className="grid md:grid-cols-4 gap-8">
         <div>
           <div className="flex items-center space-x-2 mb-4">
-            <Wand2 className="h-8 w-8 text-primary" />
-            <span className="text-xl font-bold">StoryWeaver</span>
+            <img src={emberSparkLogo} alt="Ember Spark Logo" className="h-8 w-8" />
+            <span className="text-xl font-bold">Ember Spark</span>
           </div>
           <p className="text-slate-400">Creating magical stories for families worldwide.</p>
         </div>
