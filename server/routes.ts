@@ -108,35 +108,36 @@ As ${story.heroName} began their quest, they realized that this adventure would 
 
   // New endpoint for direct story generation from prompt
   app.post('/api/generate-story', async (req, res) => {
-    const { prompt } = req.body;
+    const { prompt, answers } = req.body;
     
-    if (!prompt) {
-      return res.status(400).json({ error: 'Prompt is required' });
+    if (!prompt && !answers) {
+      return res.status(400).json({ error: 'Either prompt or answers are required' });
     }
 
     try {
-      // For now, return a structured story based on the prompt
-      // In production, this would call OpenAI API
-      const story = `Once upon a time, there lived a special character who embarked on an amazing adventure. 
-
-Through challenges and with the help of friends, they discovered something wonderful about themselves and their world.
-
-This story was created from your imagination, bringing together all the elements you chose to create something truly unique.
-
-The adventure taught everyone that with courage, kindness, and creativity, any challenge can become an opportunity for growth and joy.
-
-And they all lived happily ever after.
-
-The End.`;
+      const { generateStory, generateStoryFromAnswers } = await import('./openai-service.js');
+      
+      let story: string;
+      
+      if (answers) {
+        // Generate from structured answers (Typeform flow)
+        story = await generateStoryFromAnswers(answers);
+      } else {
+        // Generate from raw prompt
+        story = await generateStory(prompt);
+      }
 
       res.json({ 
         success: true, 
         story: story,
-        prompt: prompt 
+        prompt: prompt || 'Generated from structured answers'
       });
     } catch (error) {
       console.error('Story generation error:', error);
-      res.status(500).json({ error: 'Failed to generate story' });
+      res.status(500).json({ 
+        error: 'Failed to generate story',
+        details: error instanceof Error ? error.message : 'Unknown error'
+      });
     }
   });
 

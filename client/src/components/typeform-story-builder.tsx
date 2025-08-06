@@ -285,26 +285,25 @@ export default function TypeformStoryBuilder() {
   const generateStory = async () => {
     setIsGenerating(true);
     
-    const prompt = `Write a short, 400–600 word children's story about a ${answers.heroSpecial} named ${answers.heroName} who lives in ${answers.setting}. One day, ${answers.conflict} happens, and with the help of ${answers.ally}, they must ${answers.challenge}. In the end, ${answers.resolution}. The story should be imaginative, age-appropriate (4–9), and heartwarming.`;
-
     try {
-      const response = await apiRequest('POST', '/api/generate-story', { prompt });
+      const response = await apiRequest('POST', '/api/generate-story', { answers });
       const data = await response.json();
       
-      if (data.story) {
+      if (data.success && data.story) {
         setGeneratedStory(data.story);
         setCurrentStep(questions.length); // Move to output step
       } else {
-        throw new Error('No story returned');
+        throw new Error(data.error || 'No story returned from API');
       }
     } catch (error) {
       console.error('Story generation failed:', error);
-      // Fallback story for demo purposes
-      setGeneratedStory(`Once upon a time, there was a ${answers.heroSpecial} named ${answers.heroName} who lived in ${answers.setting}. 
+      
+      // Create a more personalized fallback story using the actual answers
+      const fallbackStory = `Once upon a time, there was a ${answers.heroSpecial} named ${answers.heroName} who lived in ${answers.setting}.
 
 One day, ${answers.conflict}. ${answers.heroName} felt worried but knew they had to do something to help.
 
-Luckily, ${answers.ally} appeared just when ${answers.heroName} needed help most. Together, they worked as a team to face the challenge ahead.
+Fortunately, ${answers.ally} appeared just when ${answers.heroName} needed help most. Together, they worked as a team to face the challenge ahead.
 
 The biggest test came when ${answers.challenge}. It seemed impossible at first, but ${answers.heroName} remembered what made them special and found the courage to keep going.
 
@@ -312,7 +311,11 @@ In the end, ${answers.resolution}. ${answers.heroName} learned that even the big
 
 From that day forward, ${answers.heroName} knew that no challenge was too big when faced with a brave heart and good friends by your side.
 
-The End.`);
+The End.
+
+Note: This story was generated locally due to a connection issue with our story service. Please try again for an AI-enhanced version.`;
+
+      setGeneratedStory(fallbackStory);
       setCurrentStep(questions.length);
     } finally {
       setIsGenerating(false);
