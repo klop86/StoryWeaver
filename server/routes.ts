@@ -106,6 +106,40 @@ As ${story.heroName} began their quest, they realized that this adventure would 
     }
   });
 
+  // New endpoint for direct story generation from prompt
+  app.post('/api/generate-story', async (req, res) => {
+    const { prompt } = req.body;
+    
+    if (!prompt) {
+      return res.status(400).json({ error: 'Prompt is required' });
+    }
+
+    try {
+      // For now, return a structured story based on the prompt
+      // In production, this would call OpenAI API
+      const story = `Once upon a time, there lived a special character who embarked on an amazing adventure. 
+
+Through challenges and with the help of friends, they discovered something wonderful about themselves and their world.
+
+This story was created from your imagination, bringing together all the elements you chose to create something truly unique.
+
+The adventure taught everyone that with courage, kindness, and creativity, any challenge can become an opportunity for growth and joy.
+
+And they all lived happily ever after.
+
+The End.`;
+
+      res.json({ 
+        success: true, 
+        story: story,
+        prompt: prompt 
+      });
+    } catch (error) {
+      console.error('Story generation error:', error);
+      res.status(500).json({ error: 'Failed to generate story' });
+    }
+  });
+
   // Stripe payment routes
   app.post("/api/create-payment-intent", async (req, res) => {
     try {
