@@ -1,8 +1,8 @@
-# StoryWeaver - Interactive Children's Story Generator
+# Ember Spark - Interactive Children's Story Generator
 
 ## Overview
 
-StoryWeaver is a full-stack web application that creates personalized, interactive children's stories with AI-generated content and narrated videos. The platform guides users through a multi-step story creation process, then offers premium features through tiered subscription plans. Built with React frontend, Express backend, and Stripe payment integration.
+Ember Spark is a full-stack web application that creates personalized, interactive children's stories with AI-generated content and narrated videos. The platform features a mobile-first design with a warm, whimsical aesthetic inspired by coding themes. Users are guided through story creation via swipeable prompt cards and a multi-step story builder, with premium features available through tiered subscription plans. Built with React frontend, Express backend, and Stripe payment integration.
 
 ## User Preferences
 
@@ -12,14 +12,15 @@ Preferred communication style: Simple, everyday language.
 
 ### Frontend Architecture
 - **React SPA**: Single-page application using React 18 with TypeScript
-- **Routing**: Wouter for client-side routing with pages for landing, story builder, story output, paywall, and success
+- **Routing**: Wouter for client-side routing with pages for Ember Spark homepage, story builder, story output, paywall, and success
 - **UI Framework**: Shadcn/ui components built on Radix UI primitives with Tailwind CSS styling
+- **Design System**: Mobile-first approach with warm color palette (beige/cream backgrounds, coral accents, electric blue CTAs) inspired by children's book illustrations
 - **State Management**: 
   - TanStack Query for server state and API calls
   - Local React hooks for component state
   - localStorage for session persistence
 - **Form Handling**: React Hook Form with Zod validation
-- **Styling**: Tailwind CSS with CSS variables for theming
+- **Styling**: Tailwind CSS with CSS variables for theming and custom animations (floating icons, pulse effects)
 
 ### Backend Architecture
 - **Server Framework**: Express.js with TypeScript
@@ -52,8 +53,10 @@ Preferred communication style: Simple, everyday language.
 - **Purchase Tracking**: Database records linking payments to stories and users
 
 ### Story Generation System
-- **Multi-step Builder**: Progressive form with validation at each step
+- **Homepage Experience**: Swipeable prompt cards featuring coding-themed story ideas with touch gesture support
+- **Multi-step Builder**: Progressive form with validation at each step (6 steps total)
 - **Story Structure**: Hero traits, world settings, problems, plans, twists, and endings
+- **Prompt System**: Pre-built coding adventure prompts (robot gardener, coding wizard, spaceship adventures, etc.)
 - **Chapter System**: Unlockable chapters with premium content behind paywall
 - **Content Generation**: Placeholder for AI story generation integration
 

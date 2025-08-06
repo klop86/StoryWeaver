@@ -134,7 +134,7 @@ export default function VibeCodingHome() {
           className="text-3xl font-bold text-foreground mb-1"
           data-testid="logo-title"
         >
-          Vibe Coding
+          Ember Spark
         </h1>
         <p 
           className="text-muted-foreground text-sm"
