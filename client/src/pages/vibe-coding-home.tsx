@@ -222,9 +222,9 @@ export default function VibeCodingHome() {
         <Button
           onClick={handleContinue}
           className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-4 text-lg font-semibold rounded-xl transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-lg pulse-glow touch-target"
-          data-testid="button-continue"
+          data-testid="button-begin-story"
         >
-          Continue
+          Begin your story
         </Button>
       </div>
 

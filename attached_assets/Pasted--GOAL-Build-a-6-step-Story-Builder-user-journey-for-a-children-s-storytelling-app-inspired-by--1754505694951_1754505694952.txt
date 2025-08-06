@@ -1,0 +1,60 @@
+🎯 GOAL:
+Build a 6-step “Story Builder” user journey for a children’s storytelling app, inspired by the clean, minimal aesthetic of Typeform forms. The builder should be executed once the user clicks on 'begin your story'
+
+The experience should:
+- Feel conversational and focused on one question per page
+- Collect story parameters through simple interactions
+- Assemble a structured story prompt in the background
+- Send the prompt to an LLM (OpenAI) for generation
+- Display the generated story and allow PDF download
+
+🧭 UX STYLE:
+→ Mirror the minimal **Typeform style**:
+- One question per screen
+- Vertical, centred layout
+- Generous white space and clean alignment
+- Natural language structure (e.g. “The hero is…” instead of “Hero name”)
+- No visible multi-step form UI (soft transitions between screens)
+- Use words as UI (i.e. buttons like “Next”, “Let’s go” instead of icons)
+
+Do **not** include heavy styling, progress bars, card UIs, or excessive UI elements.
+
+📄 STORY BUILDER QUESTIONS (1 per screen):
+1. The hero’s name and what makes them special
+2. Where the story takes place
+3. What goes wrong in the story?
+4. Who helps the hero and how?
+5. What challenge the hero faces
+6. How it all ends / what the hero learns
+
+Each answer should be saved in app state (React context or global store).
+
+⚙️ LLM INTEGRATION:
+- On final submission, compile all answers into a story prompt like:
+  “Write a short, 400–600 word children’s story about a [hero type] named [name] who lives in [setting]. One day, [conflict] happens, and with the help of [ally], they must [challenge]. In the end, [resolution]. The story should be imaginative, age-appropriate (4–9), and heartwarming.”
+
+- Call GPT-4 Turbo (or dummy endpoint for now)
+- Return the story in plain text
+- Generate a downloadable PDF version of the story using HTML-to-PDF (e.g. jsPDF or html2pdf.js)
+
+🧾 OUTPUT SCREEN:
+- Show the story text in a scrollable, serif-styled text block
+- Below: [ Download Story as PDF ]
+- Add light micro-interaction: “Story generated!” flash
+
+📂 FILE STRUCTURE:
+- Use React with separate components per screen
+- Example: `QuestionStep.jsx`, `StoryOutput.jsx`, `LLMService.js`
+- Use modular styling or inline styles to maintain control over layout (not Tailwind or Bootstrap)
+
+📦 STACK:
+- React (or optionally Svelte)
+- State: useState/useContext
+- Optional: Firebase/Supabase to store answers
+- LLM: OpenAI API (or dummy data for now)
+- PDF generation: client-side using a lightweight lib
+
+📝 BONUS:
+- Add support for “Enter” key as a form submission
+- Light entry animation on each question load (fade-in preferred)
+- Include validation (e.g. “Please tell us something” if no input)
