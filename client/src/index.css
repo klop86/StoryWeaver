@@ -3,28 +3,52 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 100%);
-  --foreground: hsl(222, 84%, 4.9%);
-  --muted: hsl(210, 40%, 98%);
-  --muted-foreground: hsl(215, 16%, 46.9%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(222, 84%, 4.9%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(222, 84%, 4.9%);
-  --border: hsl(214, 32%, 91%);
-  --input: hsl(214, 32%, 91%);
-  --primary: hsl(249, 82%, 64%);
-  --primary-foreground: hsl(210, 40%, 98%);
-  --secondary: hsl(330, 81%, 60%);
-  --secondary-foreground: hsl(222, 84%, 4.9%);
-  --accent: hsl(43, 96%, 56%);
-  --accent-foreground: hsl(222, 84%, 4.9%);
-  --success: hsl(142, 76%, 36%);
-  --success-foreground: hsl(355, 7%, 97%);
-  --destructive: hsl(0, 84%, 60%);
-  --destructive-foreground: hsl(210, 40%, 98%);
-  --ring: hsl(222, 84%, 4.9%);
-  --radius: 0.75rem;
+  /* Warm beige background from moodboard */
+  --background: hsl(36, 33%, 92%);
+  --foreground: hsl(25, 20%, 25%);
+  
+  /* Muted tones using beige/cream palette */
+  --muted: hsl(36, 25%, 88%);
+  --muted-foreground: hsl(25, 15%, 45%);
+  
+  /* Card styling with soft cream */
+  --popover: hsl(36, 40%, 95%);
+  --popover-foreground: hsl(25, 20%, 25%);
+  --card: hsl(36, 40%, 95%);
+  --card-foreground: hsl(25, 20%, 25%);
+  
+  /* Borders using warm taupe */
+  --border: hsl(25, 15%, 80%);
+  --input: hsl(25, 15%, 80%);
+  
+  /* Electric blue for CTA as specified */
+  --primary: hsl(210, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  
+  /* Warm coral from moodboard */
+  --secondary: hsl(15, 65%, 65%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  
+  /* Warm golden accent from moodboard */
+  --accent: hsl(45, 70%, 70%);
+  --accent-foreground: hsl(25, 20%, 25%);
+  
+  /* Success using muted green */
+  --success: hsl(142, 50%, 45%);
+  --success-foreground: hsl(0, 0%, 100%);
+  
+  /* Destructive using muted red */
+  --destructive: hsl(0, 65%, 55%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  
+  --ring: hsl(25, 20%, 25%);
+  --radius: 1rem;
+  
+  /* Custom colors from moodboard */
+  --coral: hsl(15, 65%, 65%);
+  --taupe: hsl(25, 25%, 55%);
+  --sage: hsl(160, 20%, 45%);
+  --cream: hsl(36, 40%, 95%);
 }
 
 .dark {
@@ -57,7 +81,7 @@
   }
 
   body {
-    @apply font-sans antialiased bg-slate-50 text-foreground;
+    @apply font-sans antialiased bg-background text-foreground;
   }
 }
 
@@ -73,8 +97,59 @@
   .btn-accent {
     @apply bg-accent text-accent-foreground hover:opacity-90 transition-all;
   }
+
+  /* Mobile-first enhancements for Vibe Coding */
+  .prompt-card {
+    @apply transition-all duration-500 ease-in-out transform;
+  }
   
-  .btn-success {
-    @apply bg-green-600 text-white hover:opacity-90 transition-all;
+  .prompt-card:active {
+    @apply scale-95;
+  }
+
+  /* Touch-friendly spacing */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Whimsical animations */
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+
+  /* Custom scrollbar for mobile */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground));
+    border-radius: 2px;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 5px hsl(var(--primary) / 0.3);
+  }
+  100% {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.3);
   }
 }
