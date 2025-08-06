@@ -134,9 +134,32 @@ As ${story.heroName} began their quest, they realized that this adventure would 
       });
     } catch (error) {
       console.error('Story generation error:', error);
+      
+      // Check for specific OpenAI errors
+      if (error instanceof Error) {
+        if (error.message.includes('insufficient_quota') || error.message.includes('429')) {
+          res.status(503).json({ 
+            error: 'OpenAI quota exceeded',
+            message: 'Please add billing to your OpenAI account or wait for quota reset',
+            fallback: true
+          });
+          return;
+        }
+        
+        if (error.message.includes('401') || error.message.includes('unauthorized')) {
+          res.status(503).json({ 
+            error: 'OpenAI authentication failed',
+            message: 'Please check your OpenAI API key',
+            fallback: true
+          });
+          return;
+        }
+      }
+      
       res.status(500).json({ 
         error: 'Failed to generate story',
-        details: error instanceof Error ? error.message : 'Unknown error'
+        details: error instanceof Error ? error.message : 'Unknown error',
+        fallback: true
       });
     }
   });

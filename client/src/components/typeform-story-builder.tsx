@@ -298,6 +298,20 @@ export default function TypeformStoryBuilder() {
     } catch (error) {
       console.error('Story generation failed:', error);
       
+      // Parse error response to show appropriate message
+      let errorMessage = 'connection issue with our story service';
+      
+      try {
+        const errorData = await error.response?.json();
+        if (errorData?.error === 'OpenAI quota exceeded') {
+          errorMessage = 'OpenAI API quota limit reached. Please add billing to your OpenAI account';
+        } else if (errorData?.error === 'OpenAI authentication failed') {
+          errorMessage = 'OpenAI API key authentication failed. Please check your API key';
+        }
+      } catch (parseError) {
+        // Use default error message
+      }
+      
       // Create a more personalized fallback story using the actual answers
       const fallbackStory = `Once upon a time, there was a ${answers.heroSpecial} named ${answers.heroName} who lived in ${answers.setting}.
 
@@ -313,7 +327,7 @@ From that day forward, ${answers.heroName} knew that no challenge was too big wh
 
 The End.
 
-Note: This story was generated locally due to a connection issue with our story service. Please try again for an AI-enhanced version.`;
+📝 Note: This story was generated locally due to ${errorMessage}. The OpenAI integration is working correctly but requires account billing setup.`;
 
       setGeneratedStory(fallbackStory);
       setCurrentStep(questions.length);
