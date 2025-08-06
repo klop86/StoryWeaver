@@ -302,11 +302,14 @@ export default function TypeformStoryBuilder() {
       let errorMessage = 'connection issue with our story service';
       
       try {
-        const errorData = await error.response?.json();
-        if (errorData?.error === 'OpenAI quota exceeded') {
-          errorMessage = 'OpenAI API quota limit reached. Please add billing to your OpenAI account';
-        } else if (errorData?.error === 'OpenAI authentication failed') {
-          errorMessage = 'OpenAI API key authentication failed. Please check your API key';
+        if (error && typeof error === 'object' && 'response' in error) {
+          const response = (error as any).response;
+          const errorData = await response?.json();
+          if (errorData?.error === 'OpenAI quota exceeded') {
+            errorMessage = 'OpenAI API quota limit reached. Please add billing to your OpenAI account';
+          } else if (errorData?.error === 'OpenAI authentication failed') {
+            errorMessage = 'OpenAI API key authentication failed. Please check your API key';
+          }
         }
       } catch (parseError) {
         // Use default error message
